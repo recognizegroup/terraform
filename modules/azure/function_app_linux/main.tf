@@ -26,6 +26,7 @@ resource "azurerm_linux_function_app" "function_app" {
   storage_account_access_key    = var.use_managed_identity ? null : var.storage_account_access_key
   storage_uses_managed_identity = var.use_managed_identity ? true : null
   functions_extension_version   = var.runtime_version
+  https_only                    = var.https_only
 
   app_settings = var.app_settings
 
