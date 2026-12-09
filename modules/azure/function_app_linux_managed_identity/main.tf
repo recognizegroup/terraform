@@ -54,6 +54,7 @@ resource "azurerm_linux_function_app" "function_app" {
   storage_uses_managed_identity = var.use_managed_identity == true ? var.use_managed_identity : null //null due to conflict with storage_account_access_key
 
   functions_extension_version = var.runtime_version
+  https_only                  = var.https_only
 
   app_settings = merge(var.app_settings, {
     MICROSOFT_PROVIDER_AUTHENTICATION_SECRET = "${local.should_create_app ? azuread_application_password.password[0].value : var.managed_identity_provider.existing.client_secret}"

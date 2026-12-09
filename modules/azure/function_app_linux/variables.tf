@@ -118,3 +118,9 @@ variable "use_32_bit_worker" {
   description = "Should the Linux Web App use a 32-bit worker process."
   default     = true
 }
+
+variable "https_only" {
+  type        = bool
+  description = "Allow only HTTPS access."
+  default     = true
+}
